@@ -5,7 +5,7 @@ AstrBot 生图插件 fork（自用增强版）。本文只记录 agent 容易判
 ## 当前状态
 
 - 当前分支：`main`；主要自用远端为 Gitea `origin`，另有 GitHub `github` 与上游 `upstream`。
-- 插件元数据在 `metadata.yaml`：名称 `astrbot_plugin_rainnya_image`，版本 `v1.2.6`。
+- 插件元数据在 `metadata.yaml`：名称 `astrbot_plugin_rainnya_image`，版本 `v1.2.7`。
 - 没有本地真实生图测试；真实验证需要 AstrBot 运行时和有效 API key。
 
 ## 结构（v1.2.5 起已模块化，main.py 仅保留装配）
@@ -42,6 +42,7 @@ PYTHONPATH=/home/miaomiao/Project/astrbot:/home/miaomiao/Project/Astrbotplugins 
 ## 架构关键点（易搞错）
 
 - **三类路由**：Gemini 原生、OpenAI 兼容、NovelAI 原生/反代；改 API 必须覆盖对应 provider 分支。
+- **自签名证书相关**：提供商级 `insecure_ssl` 管生图 API 请求；图片下载走 `download_insecure_ssl` 全局开关（`image_workflow._download_image(insecure_ssl=...)` → `image_parser` 透传 → `services/media.py`）；网关自签名时两者都需要开。
 - **OpenAI 兼容有第三种子模式**：`provider["openai_api_mode"]` = `chat`（/v1/chat/completions）/ `images`（/v1/images/generations 文生图 + 自动路由 /v1/images/edits 图生图）。纯图像模型（muse-image、dall-e-3、gpt-image-1）必须用 images。
 - **⚠️ Mixin 拆分的致命坑（v1.2.5 踩过，v1.2.6 修复）**：
   - 装饰器**注册**是定义时完成（子模块没问题），但框架**实例绑定**用的是**模块路径严格相等**：

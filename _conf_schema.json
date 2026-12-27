@@ -69,6 +69,12 @@
     "hint": "当下载失败（如超时或网络波动）时，插件会自动重试的次数。",
     "default": 3
   },
+  "download_insecure_ssl": {
+    "description": "图片下载跳过 SSL 证书校验",
+    "type": "bool",
+    "hint": "私有网关/反代使用自签名证书时开启：下载 API 返回的图片 URL、QQ 引用图片等均跳过 HTTPS 证书校验。提供商自身的跳过开关在 WebUI 提供商配置里单独控制。",
+    "default": false
+  },
   "api_timeout": {
     "description": "API请求等待超时时间（秒）",
     "type": "int",

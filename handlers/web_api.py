@@ -792,6 +792,7 @@ class WebAPIMixin:
                 "proxy_url": str(self.conf.get("proxy_url", "") or ""),
                 "download_timeout": self.conf.get("download_timeout", 60),
                 "download_retries": self.conf.get("download_retries", 3),
+                "download_insecure_ssl": bool(self.conf.get("download_insecure_ssl", False)),
                 "api_timeout": self.conf.get("api_timeout", 120),
                 # Gemini
                 "safety_level": str(self.conf.get("safety_level", "") or ""),
@@ -886,6 +887,7 @@ class WebAPIMixin:
             field_labels = {
                 "prefix": "要求指令带前缀", "extra_prefix": "自定义前缀", "use_proxy": "使用代理",
                 "proxy_url": "代理地址", "download_timeout": "下载超时", "download_retries": "下载重试次数",
+                "download_insecure_ssl": "图片下载跳过 SSL 证书校验",
                 "api_timeout": "API 超时", "openai_size": "OpenAI 默认分辨率", "openai_temperature": "OpenAI 温度",
                 "openai_max_tokens": "OpenAI Max Tokens", "safety_level": "Gemini 安全过滤等级",
                 "image_size": "Gemini 全局默认分辨率", "hires_whitelist": "高分辨率白名单",

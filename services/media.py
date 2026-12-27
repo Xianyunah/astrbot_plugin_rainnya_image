@@ -263,7 +263,10 @@ class MediaMixin:
                             raw = None
                     if raw is None and url_val:
                         try:
-                            raw = await self.iwf._download_image(url_val)
+                            raw = await self.iwf._download_image(
+                                url_val,
+                                insecure_ssl=bool(self.conf.get("download_insecure_ssl", False)),
+                            )
                         except Exception:
                             raw = None
                     if raw:

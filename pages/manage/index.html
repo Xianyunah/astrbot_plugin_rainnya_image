@@ -862,6 +862,10 @@
                     <span class="field-label">下载重试次数</span>
                     <input type="number" id="cfgDownloadRetries" class="input" min="0">
                   </label>
+                  <label class="field field-row" data-field="download_insecure_ssl">
+                    <span class="field-label">图片下载跳过 SSL 证书校验<i class="field-hint">私有网关/反代使用自签名证书时开启：下载 API 返回的图片 URL、QQ 引用图片等均跳过 HTTPS 证书校验</i></span>
+                    <input type="checkbox" id="cfgDownloadInsecureSsl" class="switch">
+                  </label>
                   <label class="field" data-field="api_timeout">
                     <span class="field-label">API 超时（秒）</span>
                     <input type="number" id="cfgApiTimeout" class="input" min="1">
@@ -1322,6 +1326,6 @@
 
   <!-- 显式先加载 bridge SDK，保证 app.js 同步取到 window.AstrBotPluginPage（AstrBot 见已有此标签则不再重复注入） -->
   <script src="/api/plugin/page/bridge-sdk.js"></script>
-  <script src="./app.js?v=1.2.6"></script>
+  <script src="./app.js?v=1.2.7"></script>
 </body>
 </html>

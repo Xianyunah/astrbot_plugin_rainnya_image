@@ -1402,7 +1402,7 @@
     enable_llm_tool_system_prompt: "tab-enhancement", custom_llm_tool_system_prompt: "tab-enhancement",
     // 基础设定
     prefix: "tab-base", extra_prefix: "tab-base", use_proxy: "tab-base", proxy_url: "tab-base",
-    download_timeout: "tab-base", download_retries: "tab-base", api_timeout: "tab-base",
+    download_timeout: "tab-base", download_retries: "tab-base", download_insecure_ssl: "tab-base", api_timeout: "tab-base",
     enable_user_limit: "tab-base", enable_group_limit: "tab-base", user_count_cap: "tab-base", group_task_limit: "tab-base",
     enable_checkin: "tab-base", checkin_fixed_reward: "tab-base", enable_random_checkin: "tab-base",
     checkin_random_reward_min: "tab-base", checkin_random_reward_max: "tab-base",
@@ -1427,7 +1427,7 @@
     selfie_prompt: "cfgSelfiePrompt",
     enable_llm_tool_system_prompt: "cfgEnableLlmToolSystemPrompt", custom_llm_tool_system_prompt: "cfgCustomLlmToolSystemPrompt",
     prefix: "cfgPrefix", extra_prefix: "cfgExtraPrefix", use_proxy: "cfgUseProxy", proxy_url: "cfgProxyUrl",
-    download_timeout: "cfgDownloadTimeout", download_retries: "cfgDownloadRetries", api_timeout: "cfgApiTimeout",
+    download_timeout: "cfgDownloadTimeout", download_retries: "cfgDownloadRetries", download_insecure_ssl: "cfgDownloadInsecureSsl", api_timeout: "cfgApiTimeout",
     enable_user_limit: "cfgEnableUser", enable_group_limit: "cfgEnableGroup", user_count_cap: "cfgUserCap", group_task_limit: "cfgTaskLimit",
     enable_checkin: "cfgEnableCheckin", checkin_fixed_reward: "cfgCheckinFixed", enable_random_checkin: "cfgRandomCheckin",
     checkin_random_reward_min: "cfgCheckinMin", checkin_random_reward_max: "cfgCheckinMax",
@@ -1496,6 +1496,7 @@
       el("cfgProxyUrl").value = c.proxy_url || "";
       el("cfgDownloadTimeout").value = c.download_timeout != null ? c.download_timeout : 60;
       el("cfgDownloadRetries").value = c.download_retries != null ? c.download_retries : 3;
+      el("cfgDownloadInsecureSsl").checked = !!c.download_insecure_ssl;
       el("cfgApiTimeout").value = c.api_timeout != null ? c.api_timeout : 120;
       /* OpenAI */
       el("cfgOpenaiSize").value = (c.openai_size || "").toUpperCase();
@@ -1699,6 +1700,7 @@
       proxy_url: el("cfgProxyUrl").value.trim(),
       download_timeout: parseInt(el("cfgDownloadTimeout").value, 10) || 60,
       download_retries: parseInt(el("cfgDownloadRetries").value, 10) || 0,
+      download_insecure_ssl: el("cfgDownloadInsecureSsl").checked,
       api_timeout: parseInt(el("cfgApiTimeout").value, 10) || 120,
       /* OpenAI */
       openai_size: el("cfgOpenaiSize").value,

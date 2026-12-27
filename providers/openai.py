@@ -159,7 +159,8 @@ class OpenAIMixin:
                 else:
                     data = await resp.json()
 
-                result = await extract_image_bytes_from_response(data, self.iwf)
+                result = await extract_image_bytes_from_response(data, self.iwf,
+                                                                insecure_ssl=insecure_ssl)
 
                 if isinstance(result, bytes):
                     return result
@@ -257,7 +258,8 @@ class OpenAIMixin:
 
                 data = await resp.json()
 
-                result = await extract_image_bytes_from_response(data, self.iwf)
+                result = await extract_image_bytes_from_response(data, self.iwf,
+                                                                insecure_ssl=insecure_ssl)
 
                 if isinstance(result, bytes):
                     return result
@@ -367,7 +369,8 @@ class OpenAIMixin:
 
                 data = await resp.json()
 
-                result = await extract_image_bytes_from_response(data, self.iwf)
+                result = await extract_image_bytes_from_response(data, self.iwf,
+                                                                insecure_ssl=insecure_ssl)
 
                 if isinstance(result, bytes):
                     return result

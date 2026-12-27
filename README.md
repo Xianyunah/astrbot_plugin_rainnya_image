@@ -269,6 +269,14 @@ gemini-flash;1;性价比之选;{"sizes":["1K"]}
 
 ## 📝 更新日志
 
+### v1.2.7 自用增强版（2026-12）
+
+- 🔐 **补齐自签名证书的下载链路（SSL 漏网点修复）**：
+  - `_download_image()` 新增 `insecure_ssl` 参数，下载时按需 `ssl=False`；
+  - `extract_image_bytes_from_response()` / `extract_image_from_markdown()` 透传 `insecure_ssl`，OpenAI 路由三处（chat / generations / edits）在响应返回图片 URL 时也能下载自签名网关的图；
+  - 新增全局设置 `download_insecure_ssl`（基础设定 → 图片下载跳过 SSL 证书校验），作用于 QQ 引用图片等通用下载入口；提供商自身的 `insecure_ssl` 开关行为不变。
+  - 已用本地自签证书 HTTPS 网关做端到端验证：严格校验按预期失败、`insecure_ssl=True` 时图片 URL 下载与 `images/edits` 图生图链路均通过。
+
 ### v1.2.6 自用增强版（2026-11）
 
 - 🐛 **修复 v1.2.5 模块化拆分导致的 handler 绑定失效（严重回归）**：

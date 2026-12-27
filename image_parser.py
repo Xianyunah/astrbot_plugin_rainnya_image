@@ -9,15 +9,19 @@ from astrbot import logger
 from .image_workflow import ImageWorkflow
 
 
-async def extract_image_from_markdown(text: str, downloader: Optional[ImageWorkflow]) -> bytes | None:
-    """从文本中提取 Markdown 图片并下载。downloader 为 ImageWorkflow 实例（可 None）。"""
+async def extract_image_from_markdown(text: str, downloader: Optional[ImageWorkflow],
+                                     insecure_ssl: bool = False) -> bytes | None:
+    """从文本中提取 Markdown 图片并下载。downloader 为 ImageWorkflow 实例（可 None）。
+
+    insecure_ssl: 为 True 时下载图片跳过 HTTPS 证书校验（自签名证书的私有网关）。
+    """
     if not text or not downloader:
         return None
     match = re.search(r"!\[[^\]]*\]\((https?://[^\s)]+)\)", text)
     if match:
         url = match.group(1).strip()
         try:
-            downloaded = await downloader._download_image(url)
+            downloaded = await downloader._download_image(url, insecure_ssl=insecure_ssl)
             if downloaded:
                 return downloaded
         except Exception as e:
@@ -26,7 +30,8 @@ async def extract_image_from_markdown(text: str, downloader: Optional[ImageWorkf
 
 
 async def extract_image_bytes_from_response(data: Dict[str, Any],
-                                            downloader: Optional[ImageWorkflow]) -> bytes | str | None:
+                                            downloader: Optional[ImageWorkflow],
+                                            insecure_ssl: bool = False) -> bytes | str | None:
     """
     从 OpenAI / OpenRouter 风格的响应中提取图像数据。
     兼容多种可能的返回结构，包括：
@@ -34,6 +39,9 @@ async def extract_image_bytes_from_response(data: Dict[str, Any],
         - chat.completions 的 choices[].message.images
         - chat.completions 的 choices[].message.content 内嵌
         - data[].url / data[].b64_json
+
+    insecure_ssl: 为 True 时下载响应中的图片 URL 跳过 HTTPS 证书校验
+                  （自签名证书的私有网关/反代返回的图片地址）。
     
     返回值:
         - bytes: 成功下载的图片数据
@@ -50,7 +58,7 @@ async def extract_image_bytes_from_response(data: Dict[str, Any],
             except Exception:
                 return None
         if downloader:
-            downloaded = await downloader._download_image(url)
+            downloaded = await downloader._download_image(url, insecure_ssl=insecure_ssl)
             if downloaded:
                 return downloaded
             # 下载失败，记录URL
@@ -125,7 +133,8 @@ async def extract_image_bytes_from_response(data: Dict[str, Any],
                         matches = re.findall(r"data:image/([^;]+);base64,([A-Za-z0-9+/=]+)", text_content)
                         if matches:
                             return base64.b64decode(matches[0][1])
-                        markdown_img = await extract_image_from_markdown(text_content, downloader)
+                        markdown_img = await extract_image_from_markdown(text_content, downloader,
+                                                                        insecure_ssl=insecure_ssl)
                         if markdown_img:
                             return markdown_img
 
@@ -134,7 +143,8 @@ async def extract_image_bytes_from_response(data: Dict[str, Any],
                 matches = re.findall(r"data:image/([^;]+);base64,([A-Za-z0-9+/=]+)", content)
                 if matches:
                     return base64.b64decode(matches[0][1])
-                markdown_img = await extract_image_from_markdown(content, downloader)
+                markdown_img = await extract_image_from_markdown(content, downloader,
+                                                                 insecure_ssl=insecure_ssl)
                 if markdown_img:
                     return markdown_img
                 # 如果Markdown图片下载失败，尝试提取URL作为fallback

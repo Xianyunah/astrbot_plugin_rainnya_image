@@ -59,7 +59,7 @@ from .services.quota import QuotaMixin
 from .services.state import StateMixin
 
 
-register('astrbot_plugin_rainnya_image', 'xianyunah', 'AI生图插件：支持Gemini原生API与OpenAI兼容双路由，图生图/文生图/自定义Prompt，含安全过滤、高分辨率白名单与签到系统', '1.2.4', 'https://github.com/Xianyunah/astrbot_plugin_rainnya_image')
+register('astrbot_plugin_rainnya_image', 'xianyunah', 'AI生图插件：支持Gemini原生API与OpenAI兼容双路由，图生图/文生图/自定义Prompt，含安全过滤、高分辨率白名单与签到系统', '1.2.7', 'https://github.com/Xianyunah/astrbot_plugin_rainnya_image')
 class FigurineProPlugin(
     Star,
     # —— AstrBot 接口层（承载指令 / LLM 工具 / Web API 装饰器）——
@@ -92,6 +92,7 @@ class FigurineProPlugin(
         "proxy_url": str,            # 网络代理地址
         "download_timeout": int,     # 图片下载超时时间（秒）
         "download_retries": int,     # 图片下载重试次数
+        "download_insecure_ssl": bool,  # 图片下载跳过 SSL 证书校验（自签名证书的私有网关/反代）
         "api_timeout": int,          # API请求等待超时时间（秒）
         # Gemini
         "safety_level": str,         # 安全过滤等级

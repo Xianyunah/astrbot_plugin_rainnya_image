@@ -22,7 +22,8 @@ class ImageWorkflow:
         self.timeout = timeout
         self.retries = retries
 
-    async def _download_image(self, url: str, timeout: Optional[int] = None, max_retries: Optional[int] = None) -> bytes | None:
+    async def _download_image(self, url: str, timeout: Optional[int] = None, max_retries: Optional[int] = None,
+                              insecure_ssl: bool = False) -> bytes | None:
         """
         下载图片，支持重试机制和更长的超时时间。
         
@@ -30,6 +31,7 @@ class ImageWorkflow:
             url: 图片URL
             timeout: 单次请求超时时间（秒），默认使用构造函数传入的值
             max_retries: 最大重试次数，默认使用构造函数传入的值
+            insecure_ssl: 为 True 时跳过 HTTPS 证书校验（自签名证书的私有网关返回的图片 URL）
         """
         timeout = timeout or self.timeout
         max_retries = max_retries if max_retries is not None else self.retries
@@ -44,7 +46,8 @@ class ImageWorkflow:
                     # 重试前等待一小段时间
                     await asyncio.sleep(1 * attempt)
                 
-                async with self.session.get(url, proxy=self.proxy, timeout=timeout) as resp:
+                async with self.session.get(url, proxy=self.proxy, timeout=timeout,
+                                            ssl=False if insecure_ssl else None) as resp:
                     resp.raise_for_status()
                     return await resp.read()
             except aiohttp.ClientResponseError as e:
